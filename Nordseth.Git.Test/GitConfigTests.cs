@@ -85,6 +85,13 @@ public class GitConfigTests
     [DataRow("prefix\"#inside;\"suffix#outside", "prefix#inside;suffix")]
     [DataRow("  \"  spaced  \"   ; ignored", "  spaced  ")]
     [DataRow("a  b\tc  # ignored", "a  b\tc")]
+    // Git trims only spaces and horizontal tabs at the edges of unquoted values.
+    [DataRow("\t value \t", "value")]
+    [DataRow("\fvalue\f", "\fvalue\f")]
+    [DataRow("\vvalue\v", "\vvalue\v")]
+    [DataRow("\t \fvalue\v \t; comment", "\fvalue\v")]
+    [DataRow("\"\fvalue\f\"", "\fvalue\f")]
+    [DataRow("\"\vvalue\v\"", "\vvalue\v")]
     [DataRow("\"a\\\"#b;\\\\c\\n\\t\\b\"", "a\"#b;\\c\n\t\b")]
     [DataRow("one \\\n  two", "one   two")]
     [DataRow("\"one\\\r\n#two;three\"", "one#two;three")]
